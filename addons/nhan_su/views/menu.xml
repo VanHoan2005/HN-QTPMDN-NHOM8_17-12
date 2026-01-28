@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <!-- Root Menu for HR System -->
         <menuitem
-            id="menu_root"
-            name="QLNS"
-            sequence="0"/>
-          
-        <menuitem name="Quản lý nhân viên" 
-            id="menu_nhan_vien" 
-            parent="menu_root" 
-            sequence="1"
+            id="nhan_su_menu_root"
+            name="Quản Lý Nhân Sự"
+            sequence="50"/>
+
+        <menuitem
+            id="nhan_su_menu_nhan_vien"
+            name="Nhân Viên"
+            parent="nhan_su_menu_root"
             action="action_nhan_vien"
-        />
+            sequence="1"/>
+
     </data>
 </odoo>

@@ -1,56 +1,176 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <!-- Nhân Viên Form View -->
         <record id="view_nhan_vien_form" model="ir.ui.view">
-            <field name="name">nhan_vien</field>
-            <field name="model">nhan_vien</field>
+            <field name="name">nhan_su.nhan_vien.form</field>
+            <field name="model">nhan_su.nhan_vien</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Nhân viên</div>
-                        <group col="4" string="Thông tin chung">
-                            <field name="ma_dinh_danh"/>
-                            <field name="ngay_sinh"/>
-                            <field name="que_quan"/>
-                            <field name="email"/>
+                        <div class="oe_button_box" name="button_box">
+                            <!-- Có thể thêm smart buttons ở đây -->
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="ho_ten" placeholder="Họ và tên nhân viên"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Thông Tin Cơ Bản">
+                                <field name="ma_dinh_danh"/>
+                                <field name="ngay_sinh"/>
+                                <field name="tuoi"/>
+                                <field name="gioi_tinh"/>
+                                <field name="trang_thai"/>
+                            </group>
+                            <group string="Thông Tin Liên Hệ">
+                                <field name="email" widget="email"/>
+                                <field name="so_dien_thoai" widget="phone"/>
+                                <field name="dia_chi"/>
+                                <field name="que_quan"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Thông Tin Công Việc">
+                                <field name="chuc_vu"/>
+                                <field name="phong_ban"/>
+                                <field name="luong_co_ban" widget="monetary"/>
+                                <field name="ngay_vao_lam"/>
+                                <field name="ngay_ket_thuc"/>
+                            </group>
+                            <group string="Hợp Đồng">
+                                <field name="loai_hop_dong"/>
+                                <field name="so_hop_dong"/>
+                            </group>
                         </group>
                     </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
                 </form>
             </field>
         </record>
 
+        <!-- Nhân Viên Tree View -->
         <record id="view_nhan_vien_tree" model="ir.ui.view">
-            <field name="name">nhan_vien</field>
-            <field name="model">nhan_vien</field>
+            <field name="name">nhan_su.nhan_vien.tree</field>
+            <field name="model">nhan_su.nhan_vien</field>
             <field name="arch" type="xml">
                 <tree>
                     <field name="ma_dinh_danh"/>
-                    <field name="ngay_sinh"/>
-                    <field name="que_quan"/>
+                    <field name="ho_ten"/>
+                    <field name="chuc_vu"/>
+                    <field name="phong_ban"/>
                     <field name="email"/>
+                    <field name="so_dien_thoai"/>
+                    <field name="trang_thai" decoration-success="trang_thai == 'dang_lam'" 
+                           decoration-danger="trang_thai == 'nghi_viec'" 
+                           decoration-warning="trang_thai == 'tam_nghi'"/>
                 </tree>
             </field>
         </record>
 
-        <record model="ir.ui.view" id="nhan_vien_search">
-            <field name="model">nhan_vien</field>
+        <!-- Nhân Viên Kanban View -->
+        <record id="view_nhan_vien_kanban" model="ir.ui.view">
+            <field name="name">nhan_su.nhan_vien.kanban</field>
+            <field name="model">nhan_su.nhan_vien</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="id"/>
+                    <field name="ho_ten"/>
+                    <field name="ma_dinh_danh"/>
+                    <field name="chuc_vu"/>
+                    <field name="phong_ban"/>
+                    <field name="email"/>
+                    <field name="so_dien_thoai"/>
+                    <field name="trang_thai"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb-0">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="ho_ten"/>
+                                        </strong>
+                                        <div class="o_kanban_record_subtitle">
+                                            <span><field name="ma_dinh_danh"/></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <field name="chuc_vu"/>
+                                    <div t-if="record.phong_ban.value">
+                                        <i class="fa fa-building-o"/> <field name="phong_ban"/>
+                                    </div>
+                                    <div t-if="record.email.value">
+                                        <i class="fa fa-envelope"/> <field name="email"/>
+                                    </div>
+                                    <div t-if="record.so_dien_thoai.value">
+                                        <i class="fa fa-phone"/> <field name="so_dien_thoai"/>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="trang_thai" widget="label_selection" 
+                                               options="{'classes': {'dang_lam': 'success', 'nghi_viec': 'danger', 'tam_nghi': 'warning'}}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Nhân Viên Search View -->
+        <record model="ir.ui.view" id="view_nhan_vien_search">
+            <field name="name">nhan_su.nhan_vien.search</field>
+            <field name="model">nhan_su.nhan_vien</field>
             <field name="arch" type="xml">
                 <search>
                     <field name="ma_dinh_danh"/>
-                    <field name="ngay_sinh"/>
-                    <field name="que_quan"/>
+                    <field name="ho_ten"/>
                     <field name="email"/>
+                    <field name="phong_ban"/>
+                    <field name="chuc_vu"/>
+                    <field name="so_dien_thoai"/>
+                    
+                    <filter name="filter_dang_lam" string="Đang làm" domain="[('trang_thai', '=', 'dang_lam')]"/>
+                    <filter name="filter_nghi_viec" string="Nghỉ việc" domain="[('trang_thai', '=', 'nghi_viec')]"/>
+                    <filter name="filter_tam_nghi" string="Tạm nghỉ" domain="[('trang_thai', '=', 'tam_nghi')]"/>
+                    
+                    <separator/>
+                    <filter string="Nam" name="filter_nam" domain="[('gioi_tinh', '=', 'nam')]"/>
+                    <filter string="Nữ" name="filter_nu" domain="[('gioi_tinh', '=', 'nu')]"/>
+                    
+                    <group expand="0" string="Group By">
+                        <filter string="Phòng ban" name="group_phong_ban" context="{'group_by': 'phong_ban'}"/>
+                        <filter string="Chức vụ" name="group_chuc_vu" context="{'group_by': 'chuc_vu'}"/>
+                        <filter string="Trạng thái" name="group_trang_thai" context="{'group_by': 'trang_thai'}"/>
+                        <filter string="Loại hợp đồng" name="group_loai_hop_dong" context="{'group_by': 'loai_hop_dong'}"/>
+                    </group>
                 </search>
             </field>
         </record>
 
+        <!-- Nhân Viên Action -->
         <record id="action_nhan_vien" model="ir.actions.act_window">
-            <field name="name">Nhân viên</field>
-            <field name="res_model">nhan_vien</field>
-            <field name="view_mode">tree,form</field>
-            <field name="search_view_id" ref = "nhan_vien_search"/>
+            <field name="name">Nhân Viên</field>
+            <field name="res_model">nhan_su.nhan_vien</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="view_nhan_vien_search"/>
+            <field name="context">{'search_default_filter_dang_lam': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo hồ sơ nhân viên mới
+                </p>
+                <p>
+                    Quản lý thông tin nhân viên trong công ty của bạn.
+                </p>
+            </field>
         </record>
     </data>
 </odoo>
-        
-    

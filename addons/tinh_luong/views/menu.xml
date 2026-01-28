@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem id="menu_tinh_luong_root"
+                  name="Tính lương"
+                  sequence="50"/>
+
+        <menuitem id="menu_tinh_luong_record"
+                  name="Bảng tính lương"
+                  parent="menu_tinh_luong_root"
+                  action="action_tinh_luong_record"
+                  sequence="1"/>
+
+    </data>
+</odoo>

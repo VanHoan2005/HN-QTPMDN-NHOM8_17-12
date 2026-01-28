@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem
+            id="cham_cong_menu_root"
+            name="Chấm công"
+            sequence="20"/>
+
+        <menuitem
+            id="menu_cham_cong_record"
+            name="Bảng Chấm Công"
+            parent="cham_cong_menu_root"
+            action="cham_cong_record_action"
+            sequence="1"/>
+
+        <menuitem
+            id="menu_ca_lam_viec"
+            name="Ca Làm Việc"
+            parent="cham_cong_menu_root"
+            action="ca_lam_viec_action"
+            sequence="2"/>
+
+    </data>
+</odoo>

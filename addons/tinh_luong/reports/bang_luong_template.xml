@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="bang_luong_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div class="text-center">
+                                <h2 style="font-weight: bold; margin-bottom: 30px;">
+                                    BẢNG TÍNH LƯƠNG THÁNG <span t-field="o.thang_nam"/>
+                                </h2>
+                            </div>
+
+                            <div class="row mt-4 mb-4">
+                                <div class="col-6">
+                                    <strong>Nhân viên:</strong> <span t-field="o.nhan_vien_id.ho_ten"/><br/>
+                                    <strong>Mã NV:</strong> <span t-field="o.nhan_vien_id.ma_dinh_danh"/><br/>
+                                    <strong>Chức vụ:</strong> <span t-field="o.nhan_vien_id.chuc_vu"/><br/>
+                                    <strong>Phòng ban:</strong> <span t-field="o.nhan_vien_id.phong_ban"/>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Tháng/Năm:</strong> <span t-field="o.thang_nam"/><br/>
+                                    <strong>Tổng giờ làm:</strong> <span t-field="o.tong_gio"/> giờ<br/>
+                                    <strong>Tổng ngày làm:</strong> <span t-field="o.tong_ngay"/> ngày
+                                </div>
+                            </div>
+
+                            <h4 class="mt-4">Chi tiết lương</h4>
+                            <table class="table table-sm table-bordered mt-2">
+                                <thead style="background-color: #f0f0f0;">
+                                    <tr>
+                                        <th>Khoản mục</th>
+                                        <th class="text-right">Số tiền (VNĐ)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Lương cơ bản</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="o.luong_co_ban" 
+                                                  t-options="{'widget': 'monetary', 'display_currency': 'VND'}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lương theo giờ làm việc</td>
+                                        <td class="text-right">
+                                            <span t-field="o.luong_theo_gio" 
+                                                  t-options="{'widget': 'monetary', 'display_currency': 'VND'}"/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="o.tong_thuong > 0">
+                                        <td>Tổng thưởng</td>
+                                        <td class="text-right" style="color: green;">
+                                            + <span t-field="o.tong_thuong" 
+                                                    t-options="{'widget': 'monetary', 'display_currency': 'VND'}"/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="o.tong_tru > 0">
+                                        <td>Tổng trừ</td>
+                                        <td class="text-right" style="color: red;">
+                                            - <span t-field="o.tong_tru" 
+                                                    t-options="{'widget': 'monetary', 'display_currency': 'VND'}"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="background-color: #e9ecef; font-weight: bold;">
+                                        <td><strong>Lương thực nhận</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="o.luong_thuc_nhan" 
+                                                  t-options="{'widget': 'monetary', 'display_currency': 'VND'}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <t t-if="o.cac_khoan_tru_ids">
+                                <h4 class="mt-4">Chi tiết các khoản trừ/thưởng</h4>
+                                <table class="table table-sm table-bordered mt-2">
+                                    <thead style="background-color: #f0f0f0;">
+                                        <tr>
+                                            <th style="width: 10%;">STT</th>
+                                            <th style="width: 40%;">Tên khoản</th>
+                                            <th style="width: 15%;">Loại</th>
+                                            <th style="width: 20%;" class="text-right">Số tiền (VNĐ)</th>
+                                            <th style="width: 15%;">Ghi chú</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="index" t-value="0"/>
+                                        <tr t-foreach="o.cac_khoan_tru_ids" t-as="khoan">
+                                            <t t-set="index" t-value="index + 1"/>
+                                            <td class="text-center"><t t-esc="index"/></td>
+                                            <td><span t-field="khoan.ten_khoan"/></td>
+                                            <td>
+                                                <span t-if="khoan.loai == 'thuong'" class="badge badge-success">Thưởng</span>
+                                                <span t-if="khoan.loai == 'tru'" class="badge badge-danger">Trừ</span>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-field="khoan.so_tien" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': 'VND'}"/>
+                                            </td>
+                                            <td><span t-field="khoan.ghi_chu"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+
+                            <t t-if="o.ghi_chu">
+                                <div class="mt-4">
+                                    <h5>Ghi chú:</h5>
+                                    <p t-field="o.ghi_chu"/>
+                                </div>
+                            </t>
+
+                            <div class="row mt-5">
+                                <div class="col-6 text-center">
+                                    <p><strong>Người lập bảng</strong></p>
+                                    <p style="margin-top: 60px;">____________________</p>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <p><strong>Người duyệt</strong></p>
+                                    <p style="margin-top: 60px;">____________________</p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

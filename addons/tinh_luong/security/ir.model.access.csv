@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tinh_luong_record_user,tinh.luong.record user,model_tinh_luong_record,base.group_user,1,1,1,0
+access_tinh_luong_record_manager,tinh.luong.record manager,model_tinh_luong_record,base.group_system,1,1,1,1
+access_cac_khoan_tru_user,tinh.luong.cac_khoan_tru user,model_tinh_luong_cac_khoan_tru,base.group_user,1,1,1,1
+access_cac_khoan_tru_manager,tinh.luong.cac_khoan_tru manager,model_tinh_luong_cac_khoan_tru,base.group_system,1,1,1,1

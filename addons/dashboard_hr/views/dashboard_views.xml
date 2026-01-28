@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Dashboard Kanban View -->
+        <record id="view_hr_dashboard_kanban" model="ir.ui.view">
+            <field name="name">hr.dashboard.kanban</field>
+            <field name="model">hr.dashboard</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_dashboard o_hr_dashboard" create="false">
+                    <field name="name"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="container o_kanban_card_content">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h3 class="text-center mb-4">Dashboard Quản Lý Nhân Sự</h3>
+                                    </div>
+                                </div>
+                                
+                                <!-- Employee Statistics -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header bg-primary text-white">
+                                                <h5 class="mb-0">
+                                                    <i class="fa fa-users"/> Thống Kê Nhân Viên
+                                                </h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row text-center">
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(nhan_su.action_nhan_vien)d" class="btn btn-lg btn-block btn-outline-primary">
+                                                            <h3 class="mb-0">
+                                                                <t t-esc="record.name.raw_value"/>
+                                                            </h3>
+                                                            <small>Tổng nhân viên</small>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(nhan_su.action_nhan_vien)d" 
+                                                           context="{'search_default_filter_dang_lam': 1}"
+                                                           class="btn btn-lg btn-block btn-outline-success">
+                                                            <h3 class="mb-0 text-success">
+                                                                <t t-esc="record.name.raw_value"/>
+                                                            </h3>
+                                                            <small>Đang làm việc</small>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="btn btn-lg btn-block btn-outline-warning">
+                                                            <h3 class="mb-0 text-warning">0</h3>
+                                                            <small>Tạm nghỉ</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="btn btn-lg btn-block btn-outline-danger">
+                                                            <h3 class="mb-0 text-danger">0</h3>
+                                                            <small>Nghỉ việc</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Attendance Statistics -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header bg-info text-white">
+                                                <h5 class="mb-0">
+                                                    <i class="fa fa-calendar-check-o"/> Chấm Công Hôm Nay
+                                                </h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row text-center">
+                                                    <div class="col-md-2">
+                                                        <a type="action" name="%(cham_cong.cham_cong_record_action)d"
+                                                           context="{'search_default_filter_co_mat': 1}"
+                                                           class="btn btn-lg btn-block btn-outline-success">
+                                                            <h3 class="mb-0 text-success">0</h3>
+                                                            <small>Có mặt</small>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <a type="action" name="%(cham_cong.cham_cong_record_action)d"
+                                                           context="{'search_default_filter_vang_mat': 1}"
+                                                           class="btn btn-lg btn-block btn-outline-danger">
+                                                            <h3 class="mb-0 text-danger">0</h3>
+                                                            <small>Vắng mặt</small>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <a type="action" name="%(cham_cong.cham_cong_record_action)d"
+                                                           context="{'search_default_filter_di_tre': 1}"
+                                                           class="btn btn-lg btn-block btn-outline-warning">
+                                                            <h3 class="mb-0 text-warning">0</h3>
+                                                            <small>Đi trễ</small>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="btn btn-lg btn-block btn-outline-info">
+                                                            <h3 class="mb-0 text-info">0</h3>
+                                                            <small>Về sớm</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="btn btn-lg btn-block btn-outline-primary">
+                                                            <h3 class="mb-0 text-primary">0</h3>
+                                                            <small>Nghỉ phép</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="btn btn-lg btn-block btn-outline-secondary">
+                                                            <h3 class="mb-0">0</h3>
+                                                            <small>Tổng cộng</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Salary Statistics -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header bg-success text-white">
+                                                <h5 class="mb-0">
+                                                    <i class="fa fa-money"/> Tính Lương Tháng Này
+                                                </h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row text-center">
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(tinh_luong.action_tinh_luong_record)d"
+                                                           context="{'search_default_filter_no_tao': 1}"
+                                                           class="btn btn-lg btn-block btn-outline-warning">
+                                                            <h3 class="mb-0 text-warning">0</h3>
+                                                            <small>Nợ tạo</small>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(tinh_luong.action_tinh_luong_record)d"
+                                                           context="{'search_default_filter_da_duyet': 1}"
+                                                           class="btn btn-lg btn-block btn-outline-info">
+                                                            <h3 class="mb-0 text-info">0</h3>
+                                                            <small>Đã duyệt</small>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(tinh_luong.action_tinh_luong_record)d"
+                                                           context="{'search_default_filter_da_thanh_toan': 1}"
+                                                           class="btn btn-lg btn-block btn-outline-success">
+                                                            <h3 class="mb-0 text-success">0</h3>
+                                                            <small>Đã thanh toán</small>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="btn btn-lg btn-block btn-outline-primary">
+                                                            <h3 class="mb-0 text-primary">0 VNĐ</h3>
+                                                            <small>Tổng lương</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Quick Actions -->
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header bg-dark text-white">
+                                                <h5 class="mb-0">
+                                                    <i class="fa fa-bolt"/> Thao Tác Nhanh
+                                                </h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(nhan_su.action_nhan_vien)d"
+                                                           context="{'form_view_initial_mode': 'edit'}"
+                                                           class="btn btn-primary btn-block btn-lg">
+                                                            <i class="fa fa-user-plus"/> Thêm nhân viên
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(cham_cong.cham_cong_record_action)d"
+                                                           context="{'form_view_initial_mode': 'edit'}"
+                                                           class="btn btn-info btn-block btn-lg">
+                                                            <i class="fa fa-calendar-plus-o"/> Chấm công
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(tinh_luong.action_tinh_luong_record)d"
+                                                           context="{'form_view_initial_mode': 'edit'}"
+                                                           class="btn btn-success btn-block btn-lg">
+                                                            <i class="fa fa-calculator"/> Tính lương
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <a type="action" name="%(cham_cong.ca_lam_viec_action)d"
+                                                           class="btn btn-warning btn-block btn-lg">
+                                                            <i class="fa fa-clock-o"/> Ca làm việc
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Dashboard Action -->
+        <record id="action_hr_dashboard" model="ir.actions.act_window">
+            <field name="name">Dashboard Nhân Sự</field>
+            <field name="res_model">hr.dashboard</field>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="view_hr_dashboard_kanban"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Dashboard Quản Lý Nhân Sự
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

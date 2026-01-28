@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Ca Làm Việc Tree View -->
+        <record id="ca_lam_viec_tree_view" model="ir.ui.view">
+            <field name="name">cham_cong.ca_lam_viec.tree</field>
+            <field name="model">cham_cong.ca_lam_viec</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="name"/>
+                    <field name="gio_bat_dau"/>
+                    <field name="gio_ket_thuc"/>
+                    <field name="tong_gio"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Ca Làm Việc Form View -->
+        <record id="ca_lam_viec_form_view" model="ir.ui.view">
+            <field name="name">cham_cong.ca_lam_viec.form</field>
+            <field name="model">cham_cong.ca_lam_viec</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="gio_bat_dau"/>
+                            <field name="gio_ket_thuc"/>
+                            <field name="tong_gio"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Ca Làm Việc Action -->
+        <record id="ca_lam_viec_action" model="ir.actions.act_window">
+            <field name="name">Ca Làm Việc</field>
+            <field name="res_model">cham_cong.ca_lam_viec</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo ca làm việc mới
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

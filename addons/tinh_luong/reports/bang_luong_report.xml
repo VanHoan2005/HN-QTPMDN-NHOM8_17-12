@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="action_report_bang_luong"
+            model="tinh.luong.record"
+            string="In Bảng Lương"
+            report_type="qweb-html"
+            name="tinh_luong.bang_luong_template"
+            file="tinh_luong.bang_luong"
+            print_report_name="'Bảng Lương - %s' % (object.thang_nam)"
+        />
+        
+        <report
+            id="action_report_bang_luong_pdf"
+            model="tinh.luong.record"
+            string="In Bảng Lương (PDF)"
+            report_type="qweb-pdf"
+            name="tinh_luong.bang_luong_template"
+            file="tinh_luong.bang_luong"
+            print_report_name="'Bảng Lương - %s' % (object.thang_nam)"
+        />
+    </data>
+</odoo>

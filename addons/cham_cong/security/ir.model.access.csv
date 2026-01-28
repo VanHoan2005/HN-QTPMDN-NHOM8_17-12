@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cham_cong_record_user,cham_cong.record user,model_cham_cong_record,base.group_user,1,1,1,0
+access_cham_cong_record_manager,cham_cong.record manager,model_cham_cong_record,base.group_system,1,1,1,1
+access_ca_lam_viec_user,ca_lam_viec user,model_cham_cong_ca_lam_viec,base.group_user,1,0,0,0
+access_ca_lam_viec_manager,ca_lam_viec manager,model_cham_cong_ca_lam_viec,base.group_system,1,1,1,1

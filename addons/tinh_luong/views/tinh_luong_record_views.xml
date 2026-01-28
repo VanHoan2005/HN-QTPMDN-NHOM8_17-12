@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- TREE VIEW -->
+        <record id="view_tinh_luong_record_tree" model="ir.ui.view">
+            <field name="name">tinh.luong.record.tree</field>
+            <field name="model">tinh.luong.record</field>
+            <field name="arch" type="xml">
+                <tree decoration-info="trang_thai=='da_duyet'" decoration-success="trang_thai=='da_thanh_toan'">
+                    <field name="thang_nam"/>
+                    <field name="nhan_vien_id"/>
+                    <field name="tong_gio" optional="show"/>
+                    <field name="tong_ngay" optional="show"/>
+                    <field name="luong_co_ban" optional="hide" widget="monetary"/>
+                    <field name="luong_theo_gio" widget="monetary"/>
+                    <field name="tong_thuong" optional="show" widget="monetary"/>
+                    <field name="tong_tru" widget="monetary"/>
+                    <field name="luong_thuc_nhan" sum="Tổng" widget="monetary"/>
+                    <field name="trang_thai" widget="badge" decoration-info="trang_thai=='no_tao'" 
+                           decoration-success="trang_thai=='da_duyet'" decoration-muted="trang_thai=='da_thanh_toan'"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- FORM VIEW -->
+        <record id="view_tinh_luong_record_form" model="ir.ui.view">
+            <field name="name">tinh.luong.record.form</field>
+            <field name="model">tinh.luong.record</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_duyet"
+                                string="Duyệt"
+                                type="object"
+                                class="oe_highlight"
+                                attrs="{'invisible': [('trang_thai', '!=', 'no_tao')]}"/>
+                        <button name="action_thanh_toan"
+                                string="Thanh toán"
+                                type="object"
+                                class="oe_highlight"
+                                attrs="{'invisible': [('trang_thai', '!=', 'da_duyet')]}"/>
+                        <field name="trang_thai" widget="statusbar" statusbar_visible="no_tao,da_duyet,da_thanh_toan"/>
+                    </header>
+
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group string="Thông tin cơ bản">
+                                <field name="thang_nam" placeholder="MM/YYYY"/>
+                                <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            </group>
+                            <group string="Chấm công">
+                                <field name="tong_gio"/>
+                                <field name="tong_ngay"/>
+                            </group>
+                        </group>
+
+                        <group string="Thông tin lương">
+                            <group>
+                                <field name="luong_co_ban" widget="monetary"/>
+                                <field name="luong_theo_gio" widget="monetary"/>
+                            </group>
+                            <group>
+                                <field name="tong_thuong" widget="monetary"/>
+                                <field name="tong_tru" widget="monetary"/>
+                            </group>
+                        </group>
+
+                        <group string="Kết quả">
+                            <field name="luong_thuc_nhan" widget="monetary" class="oe_subtotal_footer_separator"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Các khoản trừ / thưởng">
+                                <field name="cac_khoan_tru_ids">
+                                    <tree editable="bottom">
+                                        <field name="ten_khoan"/>
+                                        <field name="loai"/>
+                                        <field name="so_tien" sum="Tổng" widget="monetary"/>
+                                        <field name="ghi_chu"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Ghi chú">
+                                <field name="ghi_chu" placeholder="Thêm ghi chú..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- SEARCH VIEW -->
+        <record id="view_tinh_luong_record_search" model="ir.ui.view">
+            <field name="name">tinh.luong.record.search</field>
+            <field name="model">tinh.luong.record</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nhan_vien_id"/>
+                    <field name="thang_nam"/>
+                    <field name="trang_thai"/>
+
+                    <filter string="Nộp tạo" name="filter_no_tao" domain="[('trang_thai','=','no_tao')]"/>
+                    <filter string="Đã duyệt" name="filter_da_duyet" domain="[('trang_thai','=','da_duyet')]"/>
+                    <filter string="Đã thanh toán" name="filter_da_thanh_toan" domain="[('trang_thai','=','da_thanh_toan')]"/>
+
+                    <separator/>
+                    <filter string="Tháng này" name="filter_thang_nay" 
+                            domain="[('thang_nam','=',context_today().strftime('%m/%Y'))]"/>
+
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Nhân viên" name="group_nhan_vien" context="{'group_by':'nhan_vien_id'}"/>
+                        <filter string="Tháng/Năm" name="group_thang_nam" context="{'group_by':'thang_nam'}"/>
+                        <filter string="Trạng thái" name="group_trang_thai" context="{'group_by':'trang_thai'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ACTION -->
+        <record id="action_tinh_luong_record" model="ir.actions.act_window">
+            <field name="name">Bảng tính lương</field>
+            <field name="res_model">tinh.luong.record</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_tinh_luong_record_search"/>
+            <field name="context">{'search_default_filter_no_tao': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo bảng tính lương mới
+                </p>
+                <p>
+                    Bảng lương tự động tính toán dựa trên dữ liệu chấm công của nhân viên.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
